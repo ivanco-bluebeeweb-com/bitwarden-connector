@@ -1,6 +1,6 @@
 {
   "manifest_schema_version": 3,
-  "sdk_version": "5.13.0",
+  "sdk_version": "6.21.0",
   "app_id": "bitwarden-connector",
   "version": "0.1.0",
   "name": "Bitwarden",
@@ -1481,7 +1481,7 @@
   "signals": [],
   "schedules": [],
   "required_scopes": [],
-  "icon_size_bytes": 677,
+  "icon_size_bytes": 1527,
   "lifecycle": {
     "health_check": {
       "interval_sec": 60
@@ -1500,22 +1500,15 @@
   ],
   "panels": [
     {
-      "panel_id": "secrets",
-      "slot": "right",
-      "title": "Secrets",
-      "tree": {},
-      "icon": "KeyRound",
-      "refresh": "manual",
-      "center_overlay": false
-    },
-    {
       "panel_id": "bitwarden_connect",
       "slot": "left",
       "title": "Bitwarden",
       "tree": {},
       "icon": "",
       "refresh": "manual",
-      "center_overlay": false
+      "center_overlay": false,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
     },
     {
       "panel_id": "bitwarden_connect_help",
@@ -1524,7 +1517,9 @@
       "tree": {},
       "icon": "",
       "refresh": "manual",
-      "center_overlay": false
+      "center_overlay": false,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
     },
     {
       "panel_id": "bitwarden_settings",
@@ -1533,7 +1528,44 @@
       "tree": {},
       "icon": "",
       "refresh": "manual",
-      "center_overlay": false
+      "center_overlay": false,
+      "stale_while_revalidate": true,
+      "cache_ttl": 60
     }
-  ]
+  ],
+  "pricing": {
+    "model": "per_action",
+    "currency": "credits",
+    "monthly_price": 0,
+    "free_tools": [
+      "connect_bitwarden",
+      "disconnect_bitwarden",
+      "list_connections"
+    ],
+    "tool_prices": {
+      "connect_bitwarden": 0,
+      "disconnect_bitwarden": 0,
+      "list_connections": 0,
+      "list_members": 8,
+      "get_member": 8,
+      "invite_member": 16,
+      "update_member": 16,
+      "remove_member": 16,
+      "reinvite_member": 16,
+      "list_collections": 8,
+      "get_collection": 8,
+      "delete_collection": 16,
+      "list_groups": 8,
+      "get_group": 8,
+      "create_group": 16,
+      "delete_group": 16,
+      "list_policies": 8,
+      "get_policy": 8,
+      "update_policy": 16,
+      "list_events": 8,
+      "audit_org_health": 20,
+      "get_recent_admin_activity": 8
+    },
+    "notes": "Standard platform scale {0, 8, 16, 20, 40}. 0 = access setup and harmless discovery. 8 = read/list/search. 16 = standard single mutation/CRUD. 20 = bulk or heavy audit operation."
+  }
 }
